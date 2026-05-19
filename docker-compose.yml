@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Relay Server - Cloud-based message broker
+  relay-server:
+    build:
+      context: ./relay-server
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./relay-server/.env
+    environment:
+      - RELAY_HOST=0.0.0.0
+      - RELAY_PORT=8080
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8080', (r) => { process.exit(r.statusCode === 200 ? 0 : 1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - opencode-remote
+
+  # Mobile Web - Frontend application
+  mobile-web:
+    build:
+      context: ./mobile-web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    env_file:
+      - ./mobile-web/.env
+    depends_on:
+      - relay-server
+    restart: unless-stopped
+    networks:
+      - opencode-remote
+
+networks:
+  opencode-remote:
+    driver: bridge

@@ -1,0 +1,30 @@
+{
+  "name": "opencode-remote",
+  "version": "1.0.0",
+  "description": "Remote access solution for OpenCode - connect your mobile device to PC-based AI coding agent",
+  "private": true,
+  "workspaces": [
+    "relay-server",
+    "pc-agent",
+    "mobile-web"
+  ],
+  "scripts": {
+    "dev:relay": "cd relay-server && npm run dev",
+    "dev:pc": "cd pc-agent && npm run dev",
+    "dev:mobile": "cd mobile-web && npm run dev",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "opencode",
+    "remote",
+    "ai-agent",
+    "mobile",
+    "websocket",
+    "frp"
+  ],
+  "author": "",
+  "license": "MIT"
+}
